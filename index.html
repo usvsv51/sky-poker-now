@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하늘 포커나우</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f7f0dc;font-family:Arial,sans-serif}
+header{padding:22px 18px;border-bottom:1px solid #80652b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#e6c36a}
+button{background:linear-gradient(135deg,#f1d58a,#a77b27);border:0;border-radius:9px;padding:12px 17px;font-weight:bold;color:#17110a;cursor:pointer}
+.wrap{max-width:850px;margin:auto;padding:22px 16px}
+.hero{text-align:center;padding:45px 10px 35px}
+.hero h1{font-size:34px;color:#edcf7c}
+.hero p{color:#c5b994;line-height:1.7}
+.balance,.panel,.table{background:#17140e;border:1px solid #80652b;border-radius:14px;padding:18px;margin:14px 0}
+.balance{display:flex;justify-content:space-between;align-items:center}
+.gold{color:#edcf7c;font-weight:bold}
+h2{color:#edcf7c}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.table h3{margin-top:0}
+.table p{color:#c5b994}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+input{width:100%;padding:13px;margin:7px 0 14px;background:#0c0c0c;border:1px solid #80652b;border-radius:8px;color:white}
+.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:20px}
+.modalbox{background:#17140e;border:1px solid #d4ae55;border-radius:15px;padding:22px;width:100%;max-width:380px}
+footer{text-align:center;color:#80765f;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ 하늘 포커나우</div>
+<button onclick="showLogin()">로그인 / 가입</button>
+</header>
+<main class="wrap">
+<section class="hero">
+<h1>SKY POKER NOW</h1>
+<p>하늘 포커나우에 오신 것을 환영합니다.<br>친구들과 즐기는 무료 홀덤 공간</p>
+<button onclick="showLogin()">게임 시작하기</button>
+</section>
+<section class="balance">
+<div><div>내 무료 게임머니</div><div class="gold" id="chips">100,000 P</div></div>
+<button onclick="getChips()">무료 머니 받기</button>
+</section>
+<h2>♠ 홀덤 테이블</h2>
+<div class="tables">
+<div class="table"><h3>테이블 01</h3><p>초보자 테이블</p><p>참가 머니: 1,000 P</p><button onclick="joinTable(1)">입장하기</button></div>
+<div class="table"><h3>테이블 02</h3><p>일반 테이블</p><p>참가 머니: 5,000 P</p><button onclick="joinTable(2)">입장하기</button></div>
+<div class="table"><h3>테이블 03</h3><p>프리미엄 테이블</p><p>참가 머니: 10,000 P</p><button onclick="joinTable(3)">입장하기</button></div>
+</div>
+<section class="panel">
+<h2>게임 안내</h2>
+<p>• 무료 게임머니로 즐기는 홀덤 체험</p>
+<p>• PC 및 모바일 화면 지원</p>
+<p>• 테이블 3개 운영 예정</p>
+<p>• 실제 현금 거래 및 환전 기능은 제공하지 않습니다.</p>
+</section>
+<section class="panel">
+<h2>관리자 페이지</h2>
+<p>관리자 전용 기능은 안전한 서버 인증을 연결한 뒤 운영할 수 있습니다.</p>
+<p>현재 화면은 디자인 시안입니다.</p>
+</section>
+</main>
+<footer>© 2026 하늘 포커나우 · 무료 게임 체험용</footer>
+<div class="modal" id="login">
+<div class="modalbox">
+<h2>회원가입 / 로그인</h2>
+<label>아이디</label><input id="username" placeholder="아이디 입력">
+<label>비밀번호</label><input id="password" type="password" placeholder="비밀번호 입력">
+<div class="actions"><button onclick="register()">회원가입</button><button onclick="loginUser()">로그인</button><button onclick="hideLogin()">닫기</button></div>
+<p id="message"></p>
+</div>
+</div>
+<script>
+let chips=100000;
+function showLogin(){document.getElementById('login').style.display='flex'}
+function hideLogin(){document.getElementById('login').style.display='none'}
+function register(){
+let u=document.getElementById('username').value,p=document.getElementById('password').value;
+if(!u||!p){document.getElementById('message').textContent='아이디와 비밀번호를 입력해 주세요.';return}
+localStorage.setItem('sky_user_'+u,p);
+document.getElementById('message').textContent='가입 완료! 로그인해 주세요.';
+}
+function loginUser(){
+let u=document.getElementById('username').value,p=document.getElementById('password').value;
+if(localStorage.getItem('sky_user_'+u)===p){document.getElementById('message').textContent=u+'님 환영합니다!';}
+else{document.getElementById('message').textContent='아이디 또는 비밀번호를 확인해 주세요.';}
+}
+function getChips(){chips+=10000;document.getElementById('chips').textContent=chips.toLocaleString()+' P';alert('무료 게임머니 10,000 P를 받았습니다!')}
+function joinTable(n){alert('테이블 '+n+'번을 선택했습니다. 실제 멀티플레이 게임 기능은 서버 연결이 필요합니다.')}
+</script>
+</body>
+</html>
